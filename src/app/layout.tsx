@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SITE_URL, RESTAURANT_JSONLD, pageMetadata } from "@/lib/site";
+import { SITE_URL, RESTAURANT_JSONLD, pageMetadata, SERVICE_NOTE } from "@/lib/site";
 import NoticeBar from "@/components/NoticeBar";
 import FloatingTel from "@/components/FloatingTel";
 import PageTransition from "@/components/PageTransition";
@@ -39,7 +39,7 @@ const notoSerifJP = localFont({
 // 「…徒歩10分の中華 — ランチ・ディナー・宴会」は末尾が "..." に省略されていた
 const HOME_TITLE = "中国料理 愚問（GUMON）｜貝塚・泉州の小皿中華 ランチ・宴会";
 const HOME_DESCRIPTION =
-  "大阪・泉州エリア（貝塚市）の中国料理店「愚問（GUMON）」。貝塚セルシー内、貝塚駅 東出口より徒歩約10分。ランチは11:30–15:00、ディナーは18:00–23:30、定休日なし。麻婆豆腐・酢豚・小籠包の小皿中華と、飲み放題付き宴会コース。ご予約は072-430-6038。";
+  `大阪・泉州エリア（貝塚市）の中国料理店「愚問（GUMON）」。貝塚セルシー内、貝塚駅 東出口より徒歩約10分。ランチは11:30–15:00、ディナーは18:00–23:30。${SERVICE_NOTE}麻婆豆腐・酢豚・小籠包の小皿中華と、飲み放題付き宴会コース。ご予約は072-430-6038。`;
 
 const home = pageMetadata({
   title: HOME_TITLE,
@@ -122,7 +122,7 @@ export default function RootLayout({
         {/* schema.org Restaurant — ローカル検索(マップ・リッチリザルト)向け */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(RESTAURANT_JSONLD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(RESTAURANT_JSONLD).replace(/</g, "\\u003c") }}
         />
       </body>
     </html>

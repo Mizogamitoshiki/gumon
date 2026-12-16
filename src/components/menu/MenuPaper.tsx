@@ -288,6 +288,12 @@ export default function MenuPaper({
       <nav className="gm-paper-others" aria-label="ほかのお品書き">
         <p className="gm-detail-eyebrow gm-paper-others-head">ほかのお品書き</p>
         <div className="gm-paper-others-links">
+          {category.titleEn === "COURSE" && (
+            <Link href="/banquet" className="gm-detail-link">貸切人数と宴会のご相談 →</Link>
+          )}
+          {category.titleEn === "DINNER" && (
+            <Link href="/mapo-tofu" className="gm-detail-link">麻婆豆腐の辛さと楽しみ方 →</Link>
+          )}
           {others.map((l) => (
             <Link key={l.href} href={l.href} className="gm-detail-link">
               {l.label}

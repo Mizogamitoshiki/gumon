@@ -31,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/menu/lunch", 0.9, BUILT_AT, "weekly"),
     page("/menu/dinner", 0.9, BUILT_AT, "weekly"),
     page("/menu/course", 0.8, BUILT_AT),
+    page("/banquet", 0.8, BUILT_AT),
+    page("/mapo-tofu", 0.8, BUILT_AT),
     page("/menu/drink", 0.7, BUILT_AT),
     page("/access", 0.8, EDITORIAL_UPDATED),
     page("/calendar", 0.7, BUILT_AT, "weekly"), // 臨時休業の更新があるため weekly

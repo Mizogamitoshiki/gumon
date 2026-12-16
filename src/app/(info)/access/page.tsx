@@ -5,7 +5,7 @@ import InfoSection from "@/components/info/InfoSection";
 import TelCta from "@/components/info/TelCta";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import BusinessCalendar from "@/components/BusinessCalendar";
-import { GOOGLE_MAPS_URL, FACILITY, pageMetadata } from "@/lib/site";
+import { GOOGLE_MAPS_URL, FACILITY, pageMetadata, SERVICE_NOTE } from "@/lib/site";
 import { weeklySummary } from "@/lib/calendar";
 
 // 毎週の決まり(例: 毎週金曜はディナーのみ)。CMS 由来なので、無ければ空文字
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "アクセス — 貝塚駅 東出口より徒歩10分",
     description:
-      "泉州・貝塚の中国料理 愚問へのアクセス。大阪府貝塚市加神1-4-26 貝塚セルシー。南海本線・水間鉄道 貝塚駅 東出口より徒歩約10分。営業は昼11:30–15:00／夜18:00–23:30、定休日なし。電話072-430-6038。",
+      `泉州・貝塚の中国料理 愚問へのアクセス。大阪府貝塚市加神1-4-26 貝塚セルシー。南海本線・水間鉄道 貝塚駅 東出口より徒歩約10分。営業は昼11:30–15:00／夜18:00–23:30。${SERVICE_NOTE}電話072-430-6038。`,
     path: "/access",
   }),
 };

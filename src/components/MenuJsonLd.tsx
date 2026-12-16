@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { menuId, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { MenuItem, MenuSection } from "@/lib/menu";
 import { getDrinkGroups } from "@/lib/menu";
 
@@ -25,6 +25,7 @@ export default function MenuJsonLd({
     return {
       "@type": "MenuItem",
       name: i.name,
+      ...(i.img ? { image: i.img } : {}),
       ...(i.desc ? { description: i.desc } : {}),
       ...(parsed !== null
         ? {
@@ -64,6 +65,7 @@ export default function MenuJsonLd({
   const jsonld = {
     "@context": "https://schema.org",
     "@type": "Menu",
+    "@id": menuId(path),
     name: `${SITE_NAME} ${category.titleJp}`,
     url: `${SITE_URL}${path}`,
     inLanguage: "ja",
@@ -72,7 +74,7 @@ export default function MenuJsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld).replace(/</g, "\\u003c") }}
     />
   );
 }

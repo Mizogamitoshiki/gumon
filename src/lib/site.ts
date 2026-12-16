@@ -1,4 +1,4 @@
-import { regularOpeningDays } from "./calendar";
+import { regularOpeningDays, weeklySummary } from "./calendar";
 
 // サイト共通の実在情報(SEO・構造化データ・sitemap が参照する単一の出典)。
 // 出典: gumon.owst.jp(公式・2026-07-03取得)
@@ -8,7 +8,7 @@ import { regularOpeningDays } from "./calendar";
 // Amplify にも環境変数 NEXT_PUBLIC_SITE_URL を同値で設定済み。
 // www.gumon0624.com は Amplify の 301 で apex に寄せるため、ここは常に www なしの apex。
 // (フォールバックが本番と別ドメインだとインデックスを阻害するため、
-//  ドメイン移行時はこの値と public/llms.txt 内の URL を必ず揃える)
+//  ドメイン移行時はこの値と src/app/llms.txt/guide.txt 内の URL を必ず揃える)
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://gumon0624.com";
 
@@ -108,6 +108,18 @@ const OPENING_HOURS_SPEC = (() => {
   return spec;
 })();
 
+const weekly = weeklySummary();
+export const SERVICE_NOTE = weekly ? weekly + "。" : "定休日なし。";
+
+export const MENU_PATHS: Record<string, string> = {
+  LUNCH: "/menu/lunch",
+  DINNER: "/menu/dinner",
+  COURSE: "/menu/course",
+  DRINK: "/menu/drink",
+};
+
+export const menuId = (path: string) => `${SITE_URL}${path}#menu`;
+
 // schema.org Restaurant(ローカルSEOの中核)。
 // 載せるのは裏取りできた事実のみ(実在性の原則)。座標は Google マップ上の
 // 当店ピンで確認済み(2026-08-18)。Instagram は公式確認済み(2026-07-24)。
@@ -137,7 +149,7 @@ export const RESTAURANT_JSONLD = {
   priceRange: "¥1,000-¥4,000",
   currenciesAccepted: "JPY",
   paymentAccepted: ["現金", "クレジットカード", "電子マネー", "QRコード決済"].join(", "),
-  acceptsReservations: "True",
+  acceptsReservations: true,
   // 席・貸切・駐車場(公式 gumon.owst.jp の店舗情報より)
   maximumAttendeeCapacity: FACILITY.seats,
   amenityFeature: [
@@ -177,7 +189,11 @@ export const RESTAURANT_JSONLD = {
   // 曜日ごとの営業は CMS の「毎週の決まり」(例: 毎週金曜はディナーのみ)を反映する。
   // 昼を開けない曜日は lunch の dayOfWeek から外れ、Google に正しい時間が伝わる
   openingHoursSpecification: OPENING_HOURS_SPEC,
-  hasMenu: `${SITE_URL}/menu/dinner`,
+  hasMenu: Object.values(MENU_PATHS).map((path) => ({
+    "@type": "Menu",
+    "@id": menuId(path),
+    url: `${SITE_URL}${path}`,
+  })),
 } as const;
 
 // schema.org WebSite — 検索結果の「サイト名」を gumon0624.com ではなく

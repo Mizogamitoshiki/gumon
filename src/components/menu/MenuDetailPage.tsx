@@ -3,12 +3,7 @@ import MenuPaper from "./MenuPaper";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import MenuJsonLd from "@/components/MenuJsonLd";
 
-const MENU_PATHS: Record<string, string> = {
-  LUNCH: "/menu/lunch",
-  DINNER: "/menu/dinner",
-  COURSE: "/menu/course",
-  DRINK: "/menu/drink",
-};
+import { MENU_PATHS } from "@/lib/site";
 
 // 料理・飲み物 詳細ページ本体。
 // 「紙のお品書き」1 枚の構成（MenuPaper）。1 ページ＝1 カテゴリ。

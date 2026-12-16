@@ -69,6 +69,8 @@ export default function SiteChrome({
               </Link>
             ))}
             <Link href="/menu/drink">飲み物</Link>
+            <Link href="/mapo-tofu">愚問の麻婆豆腐</Link>
+            <Link href="/banquet">宴会と貸切</Link>
           </nav>
           <nav className="gm-detail-footer-nav" aria-label="店舗案内">
             {INFO_LINKS.map((l) => (
