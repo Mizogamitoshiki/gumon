@@ -10,8 +10,8 @@ import { useEffect, useRef } from "react";
 export function useMobileNavA11y(
   open: boolean,
   onClose: () => void,
-  panelRef: React.RefObject<HTMLElement>,
-  triggerRef: React.RefObject<HTMLElement>,
+  panelRef: React.RefObject<HTMLElement | null>,
+  triggerRef: React.RefObject<HTMLElement | null>,
 ) {
   const wasOpen = useRef(false);
 

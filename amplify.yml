@@ -1,4 +1,4 @@
-# AWS Amplify Hosting ビルド仕様(愚問 GUMON / Next.js 14 App Router)
+# AWS Amplify Hosting ビルド仕様(愚問 GUMON / Next.js 15 App Router)
 # 前提:
 #  - 全ルート静的プリレンダー・next/image 不使用・API/middleware なし(静的配信可)
 #  - `npm run build` の prebuild フックで scripts/sync-menu.mjs が Bloom-lCMS から

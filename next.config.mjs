@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  optimizeFonts: false,
   // public/ の静的メディア(動画・写真・フォント)はファイル名にハッシュが無く
   // Next の既定では max-age=0 で配られていた(Lighthouse「効率的なキャッシュ」
   // で 2.8MB が毎回再取得扱い・2026-08-21)。差し替えの頻度は低いので 30 日

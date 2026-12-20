@@ -12,7 +12,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## 技術スタック
 
-- **Next.js 14（App Router）** / **React 18** / **TypeScript**
+- **Next.js 15（App Router）** / **React 19** / **TypeScript**（Amplify Hosting の公式対応が Next.js 15 までのため 16 には上げていない）
 - **Tailwind CSS 3.4**（テーマ色・フォント変数を `tailwind.config.ts` に定義。ただし
   本コンポーネントの大半は移植元の忠実再現のためインライン style）
 - **gsap** + **gsap/ScrollTrigger**（スクロール連動）
