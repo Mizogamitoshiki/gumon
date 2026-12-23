@@ -4,6 +4,7 @@ import styles from "@/components/info/GuideHero.module.css";
 import GuideHero from "@/components/info/GuideHero";
 import InfoSection from "@/components/info/InfoSection";
 import TelCta from "@/components/info/TelCta";
+import MapoTouch from "@/components/mapo-touch/MapoTouch";
 import { getFoodCategory } from "@/lib/menu";
 import { HOURS } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export const metadata = guideMetadata(guide);
 export default function Page() {
   return (
     <GuidePage guide={guide} name={title}>
-      <GuideHero title={title} photo={guide.photo} alt={guide.alt} jump="辛さと価格を見る"
+      <GuideHero title={title} photo={guide.photo} alt={guide.alt} jump="辛さと価格を見る" overlay={<MapoTouch />}
         intro="ひと口目は四川山椒の香り。豆腐を崩すと、豆板醤のコクと舌に残るしびれが重なります。" />
       <div id="details" className={styles.body}>
         <InfoSection eyebrow="SICHUAN PEPPER" title="辛さとしびれ">
