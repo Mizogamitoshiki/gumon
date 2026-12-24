@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/sync-menu.mjs",
+    "predev": "node scripts/sync-menu.mjs && node scripts/build-fonts.mjs",
     "dev": "next dev -p 3100",
-    "prebuild": "node scripts/sync-menu.mjs",
+    "prebuild": "node scripts/sync-menu.mjs && node scripts/build-fonts.mjs",
     "build": "next build",
     "start": "next start -p 3100",
     "lint": "next lint",
-    "sync:menu": "node scripts/sync-menu.mjs"
+    "sync:menu": "node scripts/sync-menu.mjs",
+    "build:fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -28,6 +29,7 @@
     "eslint": "^8.57.0",
     "eslint-config-next": "^15.5.31",
     "postcss": "^8.4.39",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^3.4.4",
     "typescript": "^5.5.3"
   }

@@ -30,7 +30,7 @@
 
 ### Typography
 
-- **Heading Font:** Noto Serif JP（CSS 変数 `--font-noto-serif-jp`、next/font/google 供給）
+- **Heading Font:** Noto Serif JP（CSS 変数 `--font-noto-serif-jp`、next/font/local 供給・scripts/build-fonts.mjs が生成）
 - **Body Font:** Noto Sans JP（CSS 変数 `--font-noto-sans-jp`、weight 300 基調）
 - **Mood:** 静謐・余白・問いを残す高級中国料理
 - 欧文 eyebrow は sans + `letter-spacing: 0.28em` 前後 + uppercase

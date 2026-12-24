@@ -6,6 +6,13 @@
   box-sizing: border-box;
 }
 
+/* 初回の訪問だけ、写真などが届くまで端末の書体で待つ(layout.tsx の fontInit が
+   付け外しする)。next/font の変数クラスより優先させるため html を付けている */
+html[data-gm-fontwait] {
+  --font-noto-sans-jp: sans-serif;
+  --font-noto-serif-jp: serif;
+}
+
 html,
 body {
   margin: 0;

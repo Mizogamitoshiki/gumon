@@ -17,8 +17,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   本コンポーネントの大半は移植元の忠実再現のためインライン style）
 - **gsap** + **gsap/ScrollTrigger**（スクロール連動）
 - **lenis**（慣性スムーススクロール）
-- フォント: `next/font/google` の **Noto Serif JP**（見出し）と **Noto Sans JP**（本文）
-  を CSS 変数 `--font-noto-serif-jp` / `--font-noto-sans-jp` で供給
+- フォント: **Noto Serif JP**（見出し）と **Noto Sans JP**（本文）を `next/font/local` で読み込み、
+  CSS 変数 `--font-noto-serif-jp` / `--font-noto-sans-jp` で供給。woff2 は `scripts/build-fonts.mjs` が
+  `assets/fonts/` の元書体から**サイトで使う文字だけ**を抜き出して `src/app/fonts/` に作る（git 管理外・
+  dev / build の前に自動実行）。CMS の新しい漢字も自動で入る。太さは 300〜700
 - ESLint: `next/core-web-vitals`（`.eslintrc.json`）
 
 ## 開発コマンド
@@ -29,6 +31,7 @@ npm run dev        # 開発サーバー（http://localhost:3000）
 npm run build      # 本番ビルド
 npm run start      # 本番サーバー
 npm run lint       # ESLint
+npm run build:fonts # 書体の作り直し（dev 起動中に新しい漢字を足したとき）
 ```
 
 ## 構成と要点

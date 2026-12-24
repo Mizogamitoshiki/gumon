@@ -13,6 +13,13 @@ import "./globals.css";
 // 初回演出を担い、セッションフラグ 'gm-opened' もイントロ側が管理する
 const openingInit = `try{var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){d.setAttribute('data-gm-reduced','1');}else if(sessionStorage.getItem('gm-opened')||location.pathname==='/'){d.setAttribute('data-gm-opened','1');}else{sessionStorage.setItem('gm-opened','1');}}catch(e){}`;
 
+// 書体は2つで約600KBあり、写真と同時に取りに行くと低速回線で主写真が約3秒遅れる
+// (/menu/dinner・Slow 4G 相当で 4.6s→7.9s・2026-12-24 計測)。初回の訪問だけ、
+// ページの読み込み完了(最長5秒)まで端末の書体で表示し、その後に取りに行く。
+// 一度届けばブラウザに残るので、次からは待たない。JS 無効時も待たない。
+// 待っている間の書体は globals.css の html[data-gm-fontwait]
+const fontInit = `try{if(!localStorage.getItem('gm-fonts')){var r=document.documentElement,go=function(){r.removeAttribute('data-gm-fontwait')};r.setAttribute('data-gm-fontwait','');addEventListener('load',go);setTimeout(go,5000);document.fonts.addEventListener('loadingdone',function(){localStorage.setItem('gm-fonts','1')});}}catch(e){}`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -20,16 +27,25 @@ export const viewport: Viewport = {
   themeColor: "#1c1b19",
 };
 
+// woff2 は scripts/build-fonts.mjs がビルドのたびに作る(サイトで使う文字だけを
+// 抜き出した可変フォント。CMS の品書きに新しい漢字が増えても自動で入る)。
+// weight は同スクリプトの WEIGHT と揃える。
+// preload しない: 写真と回線を取り合うため(取りに行く順番は上の fontInit が決める)
 const notoSansJP = localFont({
-  src: "../../public/fonts/noto-sans-jp.woff2",
+  src: "./fonts/noto-sans-jp.woff2",
+  weight: "300 700",
   variable: "--font-noto-sans-jp",
   display: "swap",
+  preload: false,
 });
 
 const notoSerifJP = localFont({
-  src: "../../public/fonts/noto-serif-jp.woff2",
+  src: "./fonts/noto-serif-jp.woff2",
+  weight: "300 700",
   variable: "--font-noto-serif-jp",
   display: "swap",
+  preload: false,
+  adjustFontFallback: "Times New Roman",
 });
 
 // ローカルSEO: 「貝塚 中華」「貝塚駅 ランチ/ディナー」「貝塚セルシー」で
@@ -90,6 +106,7 @@ export default function RootLayout({
     <html lang="ja" className={`${notoSansJP.variable} ${notoSerifJP.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: openingInit }} />
+        <script dangerouslySetInnerHTML={{ __html: fontInit }} />
         {/* CMS 画像(サムネイル・料理写真)のオリジン。先に接続を張って
             最初の画像要求の DNS/TLS 往復を省く */}
         <link rel="preconnect" href="https://media.bloom-l.com" crossOrigin="anonymous" />
