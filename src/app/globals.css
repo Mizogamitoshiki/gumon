@@ -4548,6 +4548,7 @@ html[data-gm-reduced] .gm-opening {
   position: absolute;
   inset: -8%; /* 視差(±6%)の「のりしろ」。縁を露出させない */
   width: 116%;
+  max-width: none; /* Tailwind の img { max-width: 100% } に 116% を削られると右端が空く */
   height: 116%;
   object-fit: cover;
 }
